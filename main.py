@@ -30,10 +30,7 @@ if __name__ == "__main__":
     active_names = get_active_users_from_list(all_user_ids)
     print(f"Active users: {active_names}")
 
-    # 処理2: 全ユーザーの年齢の合計を計算（非効率な方法）
-    total_age = 0
-    for i in all_user_ids:
-        info = get_user_info(i)
-        if info:
-            total_age += info["age"]
-    print(f"Total age of all users: {total_age}")
+    # 処理2: 全ユーザーの年齢の合計を計算（より効率的な方法）
+ages = [info["age"] for i in all_user_ids if (info := get_user_info(i))]
+total_age = sum(ages)
+print(f"Total age of all users: {total_age}")
